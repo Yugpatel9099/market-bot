@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Watcher</title>
+    <style>
+        body {
+            background:#111;
+            color:white;
+            font-family:Arial;
+            text-align:center;
+        }
+        .box {
+            margin-top:100px;
+            padding:30px;
+            background:#222;
+            display:inline-block;
+            border-radius:12px;
+            min-width:320px;
+        }
+        .ok { color:#00ff88; }
+        .no { color:#ff5555; }
+        select, button {
+            padding:8px;
+            margin:6px;
+            background:#333;
+            color:white;
+            border:none;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<form method="POST">
+    <label>Pair:</label>
+    <select name="symbol">
+        <option value="EURUSD">EUR / USD</option>
+        <option value="GBPUSD">GBP / USD</option>
+    </select>
+
+    <label>Timeframe:</label>
+    <select name="timeframe">
+        <option value="1m">1 Minute</option>
+        <option value="3m">3 Minute</option>
+        <option value="5m">5 Minute</option>
+        <option value="15m">15 Minute</option>
+    </select>
+
+    <br>
+    <button type="submit">Analyse</button>
+</form>
+
+<div class="box">
+    <h1>Market Status</h1>
+
+    <h2 class="{{ 'ok' if status=='TRADE OK' else 'no' }}">
+        {{ status }}
+    </h2>
+
+    <p>{{ reason }}</p>
+
+    {% if pair %}
+        <p><b>Pair:</b> {{ pair }} | <b>TF:</b> {{ timeframe }}</p>
+        <p><b>Confidence:</b> {{ confidence }}%</p>
+        <p><b>Best Expiry:</b> {{ expiry }}</p>
+    {% endif %}
+</div>
+
+</body>
+</html>
